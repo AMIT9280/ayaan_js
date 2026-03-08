@@ -1,0 +1,17 @@
+HTML ----> Css ---> JavaScript -----> Web page
+
+extenstion ---> .html ---> .css -----> .js
+=======================================================
+// oprators:
+
+// 1) Arithmetic Operators: +, -, *, /, %, ++, --
+// 2) Assignment Operators: =, +=, -=, *=, /=, %=
+// 3) Comparison Operators: ==, ===, !=, !==, >, <, >=, <=
+// 4) Logical Operators: &&, ||, !
+// 5) Bitwise Operators: &, |, ^, ~, <<, >>, >>>
+// 6) Ternary Operator: condition ? expression1 : expression2
+// 7) Type Operators: typeof, instanceof
+// 8) Spread Operator: ...
+// 9) Rest Operator: ...
+// 10) Nullish Coalescing Operator: ??
+// 11) special Operators: dot., new, plus(+)
