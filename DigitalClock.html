@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <script>
+        i = 0;
+        function showTime(){
+            i = (i + 1) % 5;
+            colors = ['green', 'blue', 'red', 'cyan', 'orange'];
+            today = new Date();
+            h = today.getHours();
+            m = today.getMinutes();
+            s = today.getSeconds();
+
+            if(h < 12){
+                am_pm  = 'AM';
+            } else {
+                h = h - 12;
+                am_pm = 'PM';
+            }
+            h = check(h);
+            m = check(m);
+            s = check(s);
+
+            time = h + ":" + m + ":" + s + " " + am_pm;
+
+            document.getElementById('clock').innerHTML = time;
+            document.getElementById('clock').style.color = colors[i];
+            setTimeout(showTime, 1000);
+        }
+
+        function check(x){
+            if(x < 10)
+                x = "0" + x;
+                return x;
+        }
+    </script>
+</head>
+<body onload="showTime()">
+    <h1 id="clock" align="center">00:00:00</h1>   
+</body>
+</html>
