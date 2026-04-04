@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Ayaan",
+    "age": 18,
+    "city": "Ahmedabad",
+    "marks": {
+      "maths": 90.66,
+      "science": 85.66
+    },
+    "isActive": true
+  },
+  {
+    "name": "Amit",
+    "age": 27,
+    "city": "Ahmedabad",
+    "marks": {
+      "maths": 90.66,
+      "science": 85.66
+    },
+    "isActive": false
+  },
+  {
+    "name": "Xyz",
+    "age": 31,
+    "city": "Ahmedabad",
+    "marks": {
+      "maths": 90.66,
+      "science": 85.66
+    },
+    "isActive": true
+  }
+]
