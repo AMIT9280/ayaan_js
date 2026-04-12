@@ -117,6 +117,7 @@
 </head>
 <body>
     <h1>Data Table</h1>
+    <button class="add-btn" onclick="openAddModal()" style="padding: 10px 20px; margin: 20px 0; background-color: #4CAF50; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 16px;">+ Add Student</button>
     <table id="dataTable">
         <thead>
             <tr>
@@ -163,6 +164,40 @@
             <div class="modal-buttons">
                 <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
                 <button class="save-btn" onclick="saveEdit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Add New Student</div>
+            <div class="form-group">
+                <label for="addName">Name:</label>
+                <input type="text" id="addName">
+            </div>
+            <div class="form-group">
+                <label for="addAge">Age:</label>
+                <input type="number" id="addAge">
+            </div>
+            <div class="form-group">
+                <label for="addCity">City:</label>
+                <input type="text" id="addCity">
+            </div>
+            <div class="form-group">
+                <label for="addMaths">Maths:</label>
+                <input type="number" id="addMaths">
+            </div>
+            <div class="form-group">
+                <label for="addScience">Science:</label>
+                <input type="number" id="addScience">
+            </div>
+            <div class="form-group">
+                <label for="addActive">Active:</label>
+                <input type="checkbox" id="addActive">
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeAddModal()">Cancel</button>
+                <button class="save-btn" onclick="saveAdd()">Add Student</button>
             </div>
         </div>
     </div>
@@ -240,10 +275,50 @@
             }
         }
 
+        function openAddModal() {
+            document.getElementById('addName').value = '';
+            document.getElementById('addAge').value = '';
+            document.getElementById('addCity').value = '';
+            document.getElementById('addMaths').value = '';
+            document.getElementById('addScience').value = '';
+            document.getElementById('addActive').checked = false;
+            
+            document.getElementById('addModal').classList.add('show');
+        }
+
+        function saveAdd() {
+            const newStudent = {
+                name: document.getElementById('addName').value,
+                age: parseInt(document.getElementById('addAge').value),
+                city: document.getElementById('addCity').value,
+                marks: {
+                    maths: parseInt(document.getElementById('addMaths').value),
+                    science: parseInt(document.getElementById('addScience').value)
+                },
+                isActive: document.getElementById('addActive').checked
+            };
+
+            if (newStudent.name && newStudent.age && newStudent.city) {
+                studentsData.push(newStudent);
+                closeAddModal();
+                renderTable();
+            } else {
+                alert('Please fill in all required fields');
+            }
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('show');
+        }
+
         window.onclick = function(event) {
-            const modal = document.getElementById('editModal');
-            if (event.target === modal) {
+            const editModal = document.getElementById('editModal');
+            const addModal = document.getElementById('addModal');
+            if (event.target === editModal) {
                 closeEditModal();
+            }
+            if (event.target === addModal) {
+                closeAddModal();
             }
         }
     </script>
