@@ -15,3 +15,14 @@ extenstion ---> .html ---> .css -----> .js
 // 9) Rest Operator: ...
 // 10) Nullish Coalescing Operator: ??
 // 11) special Operators: dot., new, plus(+)
+
+
+
+============================================
+
+CRUD ----> 
+
+C ----> Create
+R ----> Read
+U ----> Update
+D ----> Delete
